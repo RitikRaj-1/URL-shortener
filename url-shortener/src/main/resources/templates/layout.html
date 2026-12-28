@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:fragment="head(title)">
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${title}">
+        Shortly — URL Shortener
+    </title>
+
+    <link rel="stylesheet"
+          th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+
+<body>
+
+<nav th:fragment="navbar"
+     class="navbar navbar-dark">
+
+    <div class="container d-flex align-items-center">
+
+        <!-- Brand -->
+        <a class="navbar-brand text-light fs-4"
+           th:href="@{/}">
+            🔗 Shortly
+        </a>
+
+
+        <!-- Right side -->
+        <div class="d-flex align-items-center gap-3">
+
+            <!-- Admin -->
+            <a class="text-light small text-decoration-none"
+               th:href="@{/home}"
+               sec:authorize="hasRole('ADMIN')">
+                Admin
+            </a>
+
+
+            <!-- Message for authenticated users -->
+            <span class="text-light small"
+                  sec:authorize="isAuthenticated()">
+                Simple. Fast. Secure.
+            </span>
+
+            <a class="btn btn-link text-light small text-decoration-none"
+               data-bs-target="#createUserModal"
+               data-bs-toggle="modal">
+                Register
+            </a>
+
+
+            <!-- Login -->
+            <a class="btn btn-link text-light small text-decoration-none"
+               th:href="@{/login}"
+               sec:authorize="isAnonymous()">
+                Login
+            </a>
+
+
+            <!-- Logout -->
+            <form th:action="@{/logout}"
+                  method="post"
+                  class="mb-0"
+                  sec:authorize="isAuthenticated()">
+
+                <button type="submit"
+                        class="btn btn-link text-light small text-decoration-none p-0">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<div th:fragment="messages"
+     class="container mt-3">
+
+    <div th:if="${successMessage}"
+         class="alert alert-success alert-dismissible fade show"
+         role="alert">
+
+        <span th:text="${successMessage}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+        </button>
+
+    </div>
+
+
+    <div th:if="${errorMessage}"
+         class="alert alert-danger alert-dismissible fade show"
+         role="alert">
+
+        <span th:text="${errorMessage}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+        </button>
+
+    </div>
+
+</div>
+
+
+<section th:fragment="hero"
+         class="hero text-center">
+
+    <div class="container">
+
+        <h1>Shorten your URLs.</h1>
+
+        <p class="mt-3 mb-0">
+            Create clean, shareable links in seconds.
+        </p>
+
+    </div>
+
+</section>
+
+
+<footer th:fragment="footer">
+
+    <div class="container">
+        Shortly — URL Shortener
+    </div>
+
+</footer>
+<!-- Modals -->
+<div th:replace="~{modals/modals :: createUserModal}"></div>
+
+<script th:fragment="scripts"
+        th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}">
+</script>
+
+</body>
+</html>

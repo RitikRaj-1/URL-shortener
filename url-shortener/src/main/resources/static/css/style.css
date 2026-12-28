@@ -1,0 +1,365 @@
+/* =========================
+   General
+   ========================= */
+
+body {
+    margin: 0;
+    background: #f6f7fb;
+    color: #1f2937;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+}
+
+
+/* =========================
+   Navbar
+   ========================= */
+
+.navbar {
+    height: 68px;
+    background: #111827;
+    border-bottom: 1px solid #1f2937;
+}
+
+.navbar .container {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 650;
+
+    text-decoration: none;
+}
+
+.navbar-brand:hover {
+    color: #ffffff;
+}
+
+.brand-icon {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    background: #2563eb;
+    color: white;
+
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+
+/* =========================
+   Page
+   ========================= */
+
+.page-container {
+    padding-top: 48px;
+    padding-bottom: 70px;
+}
+
+.page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    margin-bottom: 24px;
+}
+
+.page-header h1 {
+    margin: 0;
+
+    font-size: 1.8rem;
+    font-weight: 700;
+
+    color: #111827;
+}
+
+.page-header p {
+    margin: 7px 0 0;
+
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+.url-count {
+    padding: 7px 14px;
+
+    border-radius: 20px;
+
+    background: #eef2ff;
+    color: #3730a3;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+
+/* =========================
+   Table Container
+   ========================= */
+
+.table-container {
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+
+/* =========================
+   Table
+   ========================= */
+
+.url-table {
+    margin: 0;
+
+    vertical-align: middle;
+}
+
+.url-table thead th {
+    padding: 15px 16px;
+
+    background: #f9fafb;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    color: #6b7280;
+
+    font-size: 0.72rem;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+
+    white-space: nowrap;
+}
+
+.url-table tbody td {
+    padding: 17px 16px;
+
+    border-bottom: 1px solid #f0f1f3;
+
+    color: #374151;
+
+    font-size: 0.88rem;
+
+    white-space: nowrap;
+}
+
+.url-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.url-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.url-table tbody tr:hover {
+    background: #fafbff;
+}
+
+
+/* =========================
+   ID
+   ========================= */
+
+.id-text {
+    color: #9ca3af;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+
+/* =========================
+   Short URL
+   ========================= */
+
+.short-url {
+    color: #2563eb;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.short-url:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+
+/* =========================
+   Original URL
+   ========================= */
+
+.original-url {
+    display: inline-block;
+
+    max-width: 260px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    color: #6b7280;
+
+    text-decoration: none;
+
+    vertical-align: middle;
+}
+
+.original-url:hover {
+    color: #2563eb;
+}
+
+
+/* =========================
+   Status
+   ========================= */
+
+.status {
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status.public {
+    background: #ecfdf3;
+    color: #15803d;
+}
+
+.status.private {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+
+/* =========================
+   Clicks
+   ========================= */
+
+.click-count {
+    display: inline-flex;
+
+    min-width: 30px;
+
+    justify-content: center;
+
+    color: #111827;
+
+    font-weight: 600;
+}
+
+.muted {
+    color: #9ca3af;
+}
+
+
+/* =========================
+   Empty State
+   ========================= */
+
+.empty-state {
+    padding: 70px 20px;
+
+    text-align: center;
+}
+
+.empty-icon {
+    width: 50px;
+    height: 50px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #eff6ff;
+    color: #2563eb;
+
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.empty-state h3 {
+    margin-bottom: 6px;
+
+    font-size: 1.05rem;
+    font-weight: 650;
+}
+
+.empty-state p {
+    margin: 0;
+
+    color: #9ca3af;
+    font-size: 0.9rem;
+}
+
+
+/* =========================
+   Footer
+   ========================= */
+
+footer {
+    padding: 25px 0;
+
+    border-top: 1px solid #e5e7eb;
+
+    background: #ffffff;
+
+    color: #9ca3af;
+
+    font-size: 0.8rem;
+
+    text-align: center;
+}
+
+
+/* =========================
+   Responsive
+   ========================= */
+
+@media (max-width: 768px) {
+
+    .page-container {
+        padding-top: 30px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .table-container {
+        border-radius: 8px;
+    }
+
+}
